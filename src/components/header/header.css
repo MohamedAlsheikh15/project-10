@@ -1,0 +1,514 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* ================= الإعدادات العامة ================= */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+/* ================= رأس الصفحة ================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    background: var(--white_color);
+}
+
+/* ================= الجزء العلوي ================= */
+
+.top_header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 15px 0;
+}
+
+.top_header img {
+    width: 160px;
+    max-width: 100%;
+    flex-shrink: 0;
+}
+
+/* ================= مربع البحث ================= */
+
+.top_header .search_box {
+    width: min(500px, 100%);
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    background: var(--bg_color);
+    border: 1px solid var(--main_color);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.top_header .search_box input {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    padding: 5px 15px 5px 20px;
+    background: var(--bg_color);
+    color: var(--color_heading);
+    border: none;
+    outline: none;
+    border-radius: 30px 0 0 30px;
+}
+
+.top_header .search_box input::placeholder {
+    color: var(--p_color);
+}
+
+/* إظهار تحديد واضح عند الكتابة أو التنقل بلوحة المفاتيح */
+.top_header .search_box:focus-within {
+    box-shadow: 0 0 0 2px var(--main_color);
+}
+
+.top_header .search_box button {
+    width: 60px;
+    height: 45px;
+    flex-shrink: 0;
+    font-size: 18px;
+    background: var(--main_color);
+    color: var(--white_color);
+    border: none;
+    cursor: pointer;
+}
+
+.top_header .search_box button svg {
+    fill: var(--white_color);
+}
+
+/* ================= أيقونات الرأس ================= */
+
+.top_header .header_icons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-shrink: 0;
+}
+
+.top_header .header_icons .icon {
+    position: relative;
+    cursor: pointer;
+    color: var(--color_heading);
+}
+
+.top_header .header_icons .icon svg {
+    font-size: 30px;
+    color: inherit;
+}
+
+/* دائرة عدد العناصر */
+.top_header .header_icons .icon .count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--main_color);
+    color: var(--white_color);
+    font-size: 11px;
+    border-radius: 50%;
+}
+
+/* ================= الجزء السفلي ================= */
+
+.btm_header {
+    background: var(--main_color);
+}
+
+.btm_header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.btm_header .nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    height: 50px;
+}
+
+/* ================= قائمة الأقسام ================= */
+
+.btm_header .category_nav {
+    position: relative;
+    width: 220px;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.btm_header .category_nav .category_btn {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    background: var(--main_color);
+    border: none;
+    cursor: pointer;
+}
+
+.btm_header .category_nav .category_btn svg {
+    fill: var(--white_color);
+}
+
+.btm_header .category_nav .category_btn p {
+    color: var(--white_color);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* القائمة مخفية افتراضيا ولا يمكن الوصول إليها بلوحة المفاتيح */
+.btm_header .category_nav .category_nav_list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    max-height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--white_color);
+    border: 1px solid var(--border_color);
+    border-top: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    visibility: hidden;
+    transition: 0.3s ease-in-out;
+}
+
+.btm_header .category_nav .category_nav_list.active {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    visibility: visible;
+}
+
+.btm_header .category_nav .category_nav_list a {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border_color);
+    font-size: 14px;
+    color: var(--color_heading);
+}
+
+.btm_header .category_nav .category_nav_list a:last-child {
+    border-bottom: 0;
+}
+
+/* ================= روابط التنقل ================= */
+
+.btm_header .nav_links {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    list-style: none;
+}
+
+.btm_header .nav_links li {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.btm_header .nav_links li.active {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.btm_header .nav_links li a {
+    color: var(--white_color);
+    white-space: nowrap;
+}
+
+/* ================= أيقونات الحساب وزر القائمة ================= */
+
+.btm_header .sign_regs_icon {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.btm_header .sign_regs_icon svg {
+    font-size: 22px;
+    fill: var(--white_color);
+}
+
+/* زر القائمة يظهر على الهاتف فقط */
+.mobile_menu_btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--white_color);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* ================= اقتراحات البحث ================= */
+
+.serachBox_Contaienr {
+    position: relative;
+}
+
+.suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1001;
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--white_color);
+    border: 1px solid var(--border_color);
+}
+
+.suggestions li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-bottom: 1px solid var(--border_color);
+    color: var(--color_heading);
+}
+
+.suggestions li span {
+    font-size: 14px;
+}
+
+.suggestions li img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+/* ================= الأجهزة اللوحية والشاشات الصغيرة ================= */
+
+@media (max-width: 991px) {
+
+    .top_header .container {
+        gap: 15px;
+    }
+
+    .top_header img {
+        width: 125px;
+    }
+
+    .top_header .header_icons {
+        gap: 15px;
+    }
+
+    .top_header .header_icons .icon svg {
+        font-size: 25px;
+    }
+
+    .btm_header .nav {
+        gap: 15px;
+    }
+
+    .btm_header .category_nav {
+        width: 190px;
+    }
+
+    .btm_header .nav_links li {
+        padding: 0 10px;
+    }
+
+    .btm_header .nav_links li a {
+        font-size: 13px;
+    }
+
+    .btm_header .sign_regs_icon {
+        gap: 12px;
+    }
+}
+
+/* ================= الهواتف ================= */
+
+@media (max-width: 767px) {
+
+    .top_header .container {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .top_header img {
+        width: 120px;
+    }
+
+    .top_header .header_icons .icon svg {
+        font-size: 24px;
+    }
+
+    /* مربع البحث ينزل في سطر مستقل */
+    .top_header .search_box {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    .btm_header .container {
+        position: relative;
+    }
+
+    .btm_header .nav {
+        width: 100%;
+        height: 45px;
+        justify-content: space-between;
+    }
+
+    .btm_header .category_nav {
+        width: 180px;
+    }
+
+    /* روابط التنقل تتحول إلى قائمة رأسية */
+    .btm_header .nav_links {
+        width: 26%;
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 1000;
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--white_color);
+        border: 1px solid var(--border_color);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .btm_header .nav_links.active {
+        display: flex;
+    }
+
+    .btm_header .nav_links li {
+        width: 100%;
+        height: auto;
+        min-height: 45px;
+        padding: 0 15px;
+        border-bottom: 1px solid var(--border_color);
+    }
+
+    .btm_header .nav_links li:last-child {
+        border-bottom: none;
+    }
+
+    .btm_header .nav_links li.active {
+        background: var(--bg_color);
+    }
+
+    .btm_header .nav_links li a {
+        width: 100%;
+        color: var(--color_heading);
+    }
+
+    .mobile_menu_btn {
+        
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* ================= الهواتف الصغيرة ================= */
+
+@media (max-width: 480px) {
+
+    .top_header .container {
+        gap: 1px;
+        display: flex;
+        flex-wrap: wrap;
+
+    }
+
+    .top_header img {
+        width: 105px;
+    }
+
+    .top_header .header_icons {
+        gap: 10px;
+    }
+
+    .top_header .header_icons .icon svg {
+        font-size: 25px;
+    }
+
+    .top_header .header_icons .icon .count {
+        right: -7px;
+        width: 15px;
+        height: 15px;
+        font-size: 10px;
+    }
+
+    .top_header .search_box input {
+        height: 40px;
+        width: 150px;
+        font-size: 13px;
+    }
+
+    .top_header .search_box button {
+        width: 45px;
+        height: 40px;
+    }
+
+    .btm_header .category_nav {
+        width: 160px;
+    }
+
+    .btm_header .category_nav .category_btn {
+        padding: 0 10px;
+    }
+
+    .btm_header .category_nav .category_btn p {
+        font-size: 13px;
+    }
+
+    .btm_header .sign_regs_icon svg {
+        font-size: 20px;
+    }
+
+    .mobile_menu_btn {
+        font-size: 24px;
+    }
+}
+
+/* ==============================useeeeer========== */
+
+
+.profile_link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  color: var(--main_color);
+  font-size: 30px;
+  transition: 0.3s ease;
+}
+
+.profile_link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile_link:hover {
+  transform: translateY(-2px);
+}

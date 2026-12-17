@@ -1,0 +1,124 @@
+
+/* Hero Section */
+
+.hero {
+    position: relative;
+    margin-bottom: 80px;
+    padding-top: 140px;
+    background-color: var(--white_color);
+}
+
+.swiper-slide .content {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 5%;
+    width: 45%;
+    z-index: 2;
+}
+
+.swiper-slide .content h4 {
+    text-transform: uppercase;
+    font-size: clamp(12px, 1vw, 16px);
+    font-style: italic;
+    font-weight: normal;
+    margin-bottom: 0.4vw;
+    color: var(--color_heading);
+}
+
+.swiper-slide .content h3 {
+    font-size: clamp(25px, 3vw, 48px);
+    text-transform: capitalize;
+    margin-bottom: 30px;
+    color: var(--main_color);
+    font-weight: bolder;
+    line-height: 1.1;
+}
+
+.swiper-slide .content p {
+    font-size: clamp(13px, 1.1vw, 17px);
+    margin-top: 2.5vw;
+    margin-bottom: 2.5vw;
+    color: var(--color_heading);
+    line-height: 1.6;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+    .hero {
+        margin-bottom: 60px;
+        padding-top: 120px;
+    }
+
+    .swiper-slide .content {
+        width: 50%;
+    }
+
+    .swiper-slide .content h3 {
+        margin-bottom: 20px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .hero {
+        padding-top: 100px;
+        margin-bottom: 40px;
+    }
+
+    .swiper-slide .content {
+        left: 4%;
+        width: 55%;
+    }
+
+    .swiper-slide .content h4 {
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+
+    .swiper-slide .content h3 {
+        font-size: clamp(20px, 4vw, 30px);
+        margin-bottom: 12px;
+    }
+
+    .swiper-slide .content p {
+        font-size: 12px;
+        line-height: 1.4;
+        margin-top: 10px;
+        margin-bottom: 15px;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+    .hero {
+        padding-top: 85px;
+        margin-bottom: 30px;
+    }
+
+    .swiper-slide .content {
+        left: 4%;
+        width: 58%;
+    }
+
+    .swiper-slide .content h4 {
+        font-size: 9px;
+        margin-bottom: 5px;
+    }
+
+    .swiper-slide .content h3 {
+        font-size: 19px;
+        line-height: 1.15;
+        margin-bottom: 8px;
+    }
+
+    .swiper-slide .content p {
+        font-size: 10px;
+        line-height: 1.3;
+        margin-top: 6px;
+        margin-bottom: 8px;
+    }
+}

@@ -1,0 +1,38 @@
+
+.profile_page {
+  min-height: 75vh;
+  padding: 180px 15px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile_container {
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  background: var(--card_bg);
+  border: 1px solid var(--border_color);
+}
+
+.profile_image {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 20px;
+}
+
+.profile_container h2 {
+  margin-bottom: 12px;
+}
+
+.profile_container p {
+  margin-bottom: 10px;
+}
+
+.profile_container button {
+  margin-top: 20px;
+}

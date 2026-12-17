@@ -1,0 +1,50 @@
+
+.theme_toggle {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--svg_color);
+    color: var(--color_heading);
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme_toggle:hover {
+    background-color: var(--main_color);
+    color: var(--white_color);
+    transform: translateY(-2px);
+}
+
+
+/* Responsive */
+
+@media (max-width: 991px) {
+    .theme_toggle {
+        width: 35px;
+        height: 35px;
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 576px) {
+    .theme_toggle {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+    }
+}
+
+/* Short screens */
+
+@media (min-width: 992px) and (max-height: 750px) {
+    .theme_toggle {
+        width: 35px;
+        height: 35px;
+        font-size: 17px;
+
+    }
+}

@@ -1,0 +1,18 @@
+/* ستايل الرسائل على كل الشاشات */
+.my_toast.my_toast {
+  background: var(--card_bg);
+  color: var(--color_heading);
+  border-radius: 5px;
+  padding: 14px;
+  margin: 5px;
+}
+
+/* على الهاتف: رسائل أصغر */
+@media (max-width: 767px) {
+  .my_toast.my_toast {
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 13px;
+    max-width: 77vw;
+  }
+}
