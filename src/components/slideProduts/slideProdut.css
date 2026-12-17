@@ -188,7 +188,9 @@
 .product .icons .btn_removFavorites svg {
   fill: var(--white_color);
 }
-
+.product .icons span:hover {
+  transform: translate(-3px);
+}
 /* ================= CART STATUS ================= */
 
 .product .status_cart {

@@ -17,7 +17,7 @@ export default function SlidProdut({ data, title }) {
 
           <Swiper
             loop={true}
-            autoplay={{ delay: 250000, disableOnInteraction: false }}
+            autoplay={{ delay: 2500, disableOnInteraction: false }}
             slidesPerView="auto"
             spaceBetween={1}
             navigation={true}

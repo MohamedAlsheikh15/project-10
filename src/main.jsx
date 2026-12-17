@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
-import { BrowserRouter } from "react-router-dom";
+import {  HashRouter } from "react-router-dom";
 import { persistor, store } from "./components/store/store.js";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
@@ -11,7 +11,7 @@ import { ThemeProvider } from "./components/Theme/ThemeContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter basename="/">
+    <HashRouter basename="/">
       <Provider store={store}>
         <ThemeProvider>
           <PersistGate loading={null} persistor={persistor}>
@@ -19,6 +19,6 @@ createRoot(document.getElementById("root")).render(
           </PersistGate>
         </ThemeProvider>
       </Provider>
-    </BrowserRouter>
+    </HashRouter>
   </StrictMode>,
 );
