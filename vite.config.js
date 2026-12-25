@@ -3,5 +3,5 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/project-8-Ecommerce/",
+  base: "/project-8/",
 });
